@@ -1,0 +1,22 @@
+Deluxe Simulator - third-party work used
+
+People, cow and body animations: Microsoft Rocketbox Avatar Library, (c) 2020 Microsoft, MIT License.
+  https://github.com/microsoft/Microsoft-Rocketbox  (textures and clothing adapted for this game)
+First-person hands: WebXR Input Profiles generic hand, (c) 2019 Amazon, MIT License.
+  https://github.com/immersive-web/webxr-input-profiles
+Voices: made with the AI4Bharat Indic-TTS Gujarati model, (c) 2023 AI4Bharat, MIT License, then changed in pitch and speed for each character.
+  https://github.com/AI4Bharat/Indic-TTS  (computer voices; no real person said these lines)
+3D engine: three.js, (c) 2010-2025 three.js authors, MIT License.  https://threejs.org
+Fonts: Baloo Bhai 2 and Baloo 2, (c) Ek Type; Shrikhand, (c) Jonathan Pinhorn. SIL Open Font License 1.1.
+  https://github.com/EkType/Baloo2  https://github.com/jonpinhorn/shrikhand
+
+Everything else (shop, street, vehicles, signs, packets, pictures, sounds, music and code) was made for this game.
+Brands on sale, the people and the money are fictional. Village, shop and banner names are chosen by the player.
+
+MIT License: Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
+associated documentation files (the "Software"), to deal in the Software without restriction, including without
+limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the
+Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of
+the Software. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED.
+Voices of Keshubhai, Jadavbhai, Hansaben, Paresh and Kalo Bakali: made with Kokoro-82M (Apache 2.0).
