@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+<meta charset="utf-8">
+<title>Deluxe Simulator</title>
+<meta name="claude:search" content="A first-person 3D game about running a paan and mava shop in a village in Saurashtra, Gujarat. Rub mava by swiping, wipe, spread and fold paan, light the fire paan, fetch cold drinks and snacks from the shelves, buy stock from the wholesaler every morning, count the change, weigh fresh loose gathiya, walk out into the village, take a loan at the bank, collect old credit and grow from a tin stall to an air-conditioned shop. Characters speak Kathiawadi Gujarati with English subtitles. Name your shop and village, put up your own banner, sit the old schoolmaster's one-minute exam and send your marksheet to friends. A shop simulator for adults.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<link rel="artifact-thumbnail" href="thumb.jpg">
+<meta property="og:title" content="Deluxe Simulator">
+<meta property="og:description" content="મોજ આવી જાહે! ગામડાની પાનની દુકાન હલાવો, ગાંઠિયા જોખો, ને કાના માસ્તરની પરીક્ષા આપો.">
+<link rel="stylesheet" href="./fonts.css">
+</head>
+<body>
+<canvas id="view" aria-label="Paan shop"></canvas>
+<div id="vig" aria-hidden="true"></div>
+
+<header id="top" hidden>
+  <button class="plate" id="bPlate"><b id="hShop">મોજ</b><span id="hClock"></span><i aria-hidden="true"><u id="hRep"></u></i></button>
+  <div class="right">
+    <div class="wal">
+      <button class="moj red" id="bBook" hidden><i aria-hidden="true">ચોપડી</i><b>₹0</b></button>
+      <button class="moj" id="bMoj"><i aria-hidden="true">મોજ<em>Pay</em></i><b>₹0</b></button>
+    </div>
+    <div class="cash" id="hCash" aria-live="polite">₹0</div>
+    <button class="ic" id="bLang" aria-label="Language">EN</button>
+    <button class="ic" id="bGear" aria-label="Settings"><svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M10.3 2h3.4l.5 2.6 1.9.8 2.2-1.5 2.4 2.4-1.5 2.2.8 1.9 2.6.5v3.4l-2.6.5-.8 1.9 1.5 2.2-2.4 2.4-2.2-1.5-1.9.8-.5 2.6h-3.4l-.5-2.6-1.9-.8-2.2 1.5-2.4-2.4 1.5-2.2-.8-1.9L2 13.700v-3.400l2.600-.5.8-1.900-1.500-2.200 2.400-2.400 2.200 1.500 1.900-.8zM12 8.600a3.400 3.400 0 1 0 0 6.800 3.400 3.400 0 0 0 0-6.800z" stroke="none"/></svg></button>
+    <button class="ic" id="bSound" aria-label="Sound"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="wv" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/><path class="x" d="M16 9l5 6M21 9l-5 6"/></svg></button>
+  </div>
+</header>
+
+<section id="ticket" hidden>
+  <div class="tn"><b id="tName"></b><i id="tFace" aria-hidden="true"></i></div>
+  <div id="tRows"></div>
+  <div class="pat"><div id="tPat"></div></div>
+</section>
+
+<div id="say" class="bub" aria-live="polite" hidden><b></b><p></p><small></small></div>
+<div id="me" class="bub me" aria-live="polite" hidden><b></b><p></p><small></small></div>
+
+<svg id="ring" viewBox="-60 -60 120 120" hidden aria-hidden="true"><circle class="t" r="26"/><circle class="m" r="50"/></svg>
+<svg id="coil" viewBox="-60 -60 120 120" hidden aria-hidden="true"><circle class="t" r="46"/><circle class="m" r="46" pathLength="100"/></svg>
+<div id="gauge" hidden><span></span><div class="tube"><i class="band"></i><i class="fill"></i></div><b></b></div>
+<div id="rub" hidden><b></b><div class="bar"><i></i></div></div>
+<div id="finger" hidden aria-hidden="true"><svg viewBox="0 0 48 60"><path d="M17 30V8a5 5 0 0 1 10 0v17l12 3c4 1 6 4 5 8l-3 14c-1 4-4 7-8 7H22c-3 0-5-1-7-4L5 39c-3-4 2-9 6-6z"/></svg></div>
+<div id="labels" aria-hidden="true"></div>
+<div id="pops" aria-hidden="true"></div>
+
+<section id="craft" hidden>
+  <ol id="dots"></ol>
+  <p id="hint"></p><small id="hintEn"></small>
+  <div id="spice" hidden><span></span><button id="bSpice" class="btn"></button></div>
+  <div id="pick" hidden></div>
+</section>
+
+<section id="phone" hidden aria-live="polite"><div class="ph">
+  <header id="pApp"></header>
+  <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30"/><path d="M18 33l10 10 18-21"/></svg>
+  <strong id="pAmt"></strong><span id="pOk"></span>
+  <dl id="pRows"></dl>
+</div></section>
+
+<div id="side" hidden>
+  <button class="rb" id="bCam"><svg viewBox="0 0 24 24"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.6"/></svg><span></span></button>
+  <button class="rb" id="bOut"><svg viewBox="0 0 24 24"><circle cx="13" cy="4" r="1.8"/><path d="M12.500 8l-3 3 2 3-1 6M11.500 14l4 2 1 4M12.500 8l3 3h3M9.500 11l-3 1"/></svg><span></span></button>
+</div>
+<div id="walk" hidden>
+  <div id="joy" aria-hidden="true"><i></i></div>
+  <div id="wAct"><button id="bAct" class="btn" hidden></button><div id="wGo"></div></div>
+</div>
+<div id="fade" hidden></div>
+
+<section id="bank" class="panel" hidden aria-labelledby="bkTitle"><div class="card">
+  <h2 id="bkTitle"></h2>
+  <div class="jb"><span id="bkL"></span><strong id="bkV"></strong></div>
+  <ul id="bkList" class="scroll"></ul>
+  <p id="bkNote"></p>
+  <button id="bBankOk" class="btn"></button>
+</div></section>
+
+<section id="share" class="panel" hidden aria-labelledby="shTitle"><div class="card">
+  <h2 id="shTitle"></h2>
+  <div id="shTabs" role="group"></div>
+  <div id="shName" hidden><label for="fMark"></label><input type="text" id="fMark" maxlength="20" autocomplete="off" spellcheck="false"></div>
+  <div id="shPic"></div>
+  <p id="shNote"></p>
+  <div class="row"><a id="shWa" class="btn gr" target="_blank" rel="noopener"></a><button id="shSave" class="btn"></button></div>
+  <div class="row"><button id="shCopy" class="btn alt"></button><button id="shOk" class="btn dk"></button></div>
+</div></section>
+<div id="reel" hidden><canvas width="720" height="1280"></canvas><p></p><button id="bReelX" class="btn alt"></button></div>
+
+<section id="book" class="panel" hidden aria-labelledby="kTitle"><div class="card">
+  <h2 id="kTitle"></h2>
+  <div class="jb"><span id="kSum"></span></div>
+  <ul id="kList" class="scroll"></ul>
+  <p id="kNote"></p>
+  <div id="kWays" hidden><p id="kWho"></p><div id="kBtns"></div></div>
+  <button id="bBookOk" class="btn"></button>
+</div></section>
+
+<section id="lvl" class="panel" hidden aria-labelledby="vTitle"><div class="card">
+  <h2 id="vTitle"></h2>
+  <div class="rp"><span id="vRepL"></span><i><u id="vRep"></u></i></div>
+  <ol id="vList" class="scroll"></ol>
+  <p id="vNote"></p>
+  <button id="bLoan" class="btn gr" hidden></button>
+  <div class="cb"><button id="bLvlOk" class="btn alt"></button><button id="bUp" class="btn"></button></div>
+</div></section>
+
+<section id="grand" hidden><span></span><b></b><button id="bGrand" class="btn"></button></section>
+<div id="shut" hidden><p></p></div>
+
+<section id="mojp" class="panel" hidden aria-labelledby="jTitle"><div class="card">
+  <h2 id="jTitle"></h2>
+  <div class="jb"><span id="jBalL"></span><strong id="jBal"></strong></div>
+  <h3 id="jListL"></h3>
+  <ul id="jList" class="scroll"></ul>
+  <p id="jTip"></p>
+  <button id="bMojOk" class="btn"></button>
+</div></section>
+
+<section id="cash" hidden aria-label="Change">
+  <div class="ch"><span id="cPrice"></span><span id="cGave"></span><strong id="cDue"></strong></div>
+  <div id="tray"></div>
+  <div id="till"></div>
+  <div class="cb"><button id="bBreak" class="btn alt"></button><button id="bChoc" class="btn alt"></button><button id="bGive" class="btn"></button></div>
+</section>
+
+<section id="stamp" hidden><b></b><span></span><div class="st"></div></section>
+
+<main id="title">
+  <div id="home">
+    <h1 lang="en"><b>DELUXE</b><span>SIMULATOR</span></h1>
+    <p id="hTag"></p>
+    <p id="dare" hidden></p>
+    <label for="fName" id="lName"></label>
+    <input id="fName" maxlength="26" autocomplete="off" spellcheck="false">
+    <button id="bStart" class="btn big" disabled><span></span><i id="load"></i></button>
+    <button id="bAlt" class="btn big" hidden></button>
+    <button id="bExam" class="btn ex" disabled></button>
+    <div class="row"><button id="bLang2" class="btn dk"></button><button id="bSound2" class="btn dk"></button></div>
+    <div class="row"><button id="bOwner" class="btn dk" disabled></button><button id="bSet" class="btn dk"></button></div>
+    <p id="warn"></p>
+  </div>
+</main>
+
+<section id="owner" class="panel" hidden aria-labelledby="oTitle"><div class="card">
+  <h2 id="oTitle"></h2>
+  <div class="scroll"><label for="oName" id="oNameL"></label><input id="oName" maxlength="20" autocomplete="off" spellcheck="false"><div id="oRows"></div></div>
+  <button id="bOwnerOk" class="btn"></button>
+</div></section>
+
+<section id="settings" class="panel" hidden aria-labelledby="sTitle"><div class="card">
+  <h2 id="sTitle"></h2>
+  <div class="scroll" id="sRows"></div>
+  <input type="file" id="sSong" accept="audio/*" hidden><input type="file" id="sPic" accept="image/*" hidden>
+  <div class="cb"><button id="bReset" class="btn alt"></button><button id="bSetOk" class="btn"></button></div>
+</div></section>
+
+<section id="market" hidden aria-labelledby="mTitle"><div class="card">
+  <h2 id="mTitle"></h2><p id="mSay"></p><p id="mNote"></p>
+  <button id="bChhotu" role="switch"></button>
+  <ul id="mList"></ul>
+  <div class="mb"><b id="mBill"></b><small id="mWay"></small><span id="mLeft"></span></div>
+  <div class="cb"><button id="bMLoan" class="btn gr"></button><button id="bSmall" class="btn alt"></button><button id="bOrder" class="btn"></button></div>
+</div></section>
+
+<section id="day" hidden><div class="card"><h2></h2><dl></dl><p></p><div class="row"><button id="bEBook" class="btn bk"></button><button id="bEShop" class="btn gr"></button></div><button id="bNext" class="btn big"></button></div></section>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>

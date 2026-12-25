@@ -1,0 +1,34 @@
+{
+  "name": "deluxe-simulator",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "dev:family": "vite --mode family",
+    "build": "tsc --noEmit && vite build",
+    "build:family": "tsc --noEmit && vite build --mode family",
+    "test": "vitest run",
+    "assets": "node tools/build-assets.mjs",
+    "pages": "npm run build && node tools/pages.mjs https://darshitgadhiya26.github.io/deluxe-simulator/"
+  },
+  "dependencies": {
+    "@fontsource/anek-gujarati": "^5.3.1",
+    "@fontsource/baloo-2": "^5.3.1",
+    "@fontsource/baloo-bhai-2": "^5.3.1",
+    "@fontsource/shrikhand": "^5.3.1",
+    "three": "^0.180.0"
+  },
+  "devDependencies": {
+    "@gltf-transform/core": "^4.5.1",
+    "@gltf-transform/extensions": "^4.5.1",
+    "@gltf-transform/functions": "^4.5.1",
+    "@types/node": "^26.6.12",
+    "@types/three": "^0.180.0",
+    "fbx2gltf": "^0.9.7-p1",
+    "playwright-core": "^1.66.1",
+    "typescript": "^5.9.3",
+    "vite": "^6.4.6",
+    "vitest": "^3.2.7"
+  }
+}

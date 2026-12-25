@@ -1,0 +1,41 @@
+// Shared helpers for scripted play: stops the live loop, advances the game in steps, and plays every kind of craft.
+import { open } from './shot.mjs';
+export async function boot(url, o = {}) {
+  const s = await open(url, o), { p, errs } = s;
+  await p.waitForFunction(() => window.DX && !document.getElementById('bStart').disabled, null, { timeout: 180000 }).catch(() => console.log('NOT READY', errs));
+  await p.evaluate(() => {
+    DX.halt(); const g = DX.game, E = DX.E, id = x => document.getElementById(x); window.vis = x => !id(x).hidden;
+    window.S = (n, dt = 1 / 40) => { for (let i = 0; i < n; i++) g.update(dt); };
+    const P = at => { const v = at.clone().project(E.camera); return [(v.x * .5 + .5) * E.width, (-v.y * .5 + .5) * E.height]; }; window.P = P;
+    const o3 = (x, y, z) => g.craft.root.position.clone().add({ x, y, z }), tap = (x, y) => { g.pointer('down', x, y); g.pointer('up', x, y); }; let ph = 0;
+    window.mava = () => { const c = g.craft, s = c.step, W = E.width, H = E.height; if (c.wait > 0 || s < 0) return S(1);
+      if (s === 0) { if (c.t > .4 && Math.abs(c.ringT % 1 - .78) < .05) tap(W / 2, H / 2); return S(1); }
+      if (s === 1) { if (c.carry < 0) { const [x, y] = P(o3(-.165, .02, .03)); g.pointer('down', x, y); S(4); g.pointer('up', x, y); } return S(2); }
+      if (s === 2) { const t = [.33, .55, .79][c.order.chuno]; if (!c.down && c.m.chuno < t) g.pointer('down', W / 2, H * .4); else if (c.m.chuno >= t) g.pointer('up', W / 2, H * .4); return S(1); }
+      if (s === 3) { if (c.m.spice < c.order.spice && c.pinchT < 0) tap(...P(o3(.245, .02, 0))); else if (c.pinchT < 0 && c.m.spice >= c.order.spice) id('bSpice').click(); return S(1); }
+      if (s === 4) { if (!c.down) g.pointer('down', W / 2, H * .5); ph += .22; g.pointer('move', W / 2 + Math.sin(ph) * 110, H * .5); return S(1); }
+      if (s === 5) { const q = P(o3(.05, .08, .03)); ph += .35; const x = q[0] + Math.cos(ph) * 60, y = q[1] + Math.sin(ph) * 60; if (!c.down) g.pointer('down', x, y); g.pointer('move', x, y); S(1); if (c.step !== 5) g.pointer('up', x, y); } };
+    let k = 0; window.paan = () => { const c = g.paan, s = c.step, u = Math.min(E.width, E.height); if (c.wait > 0 || s < 0) { if (c.down) g.pointer('up', 0, 0); k = 0; return S(1); }
+      if (s === 0 || s === 1) { k += s ? .014 : .03; const v = (k % 2) < 1 ? k % 1 : 1 - k % 1, z = -.075 + v * .135, w = Math.max(.012, .068 * Math.sqrt(Math.max(0, 1 - ((z + .0) / .1) ** 2))) , x = Math.sin(k * 21) * w * (z > .04 ? .8 : .9), [a, b] = P(o3(x, .006, z + .045 - .012)); if (!c.down) g.pointer('down', a, b); else g.pointer('move', a, b); return S(1); }
+      if (s === 2) { if (c.anim >= 0) return S(1); const X = { supari: -.25, saunf: -.125, gulkand: 0, topru: .125, tutti: .25 }, f = Object.entries(c.item.fill).find(([f, n]) => (c.m.fill[f] ?? 0) < n); if (f) tap(...P(o3(X[f[0]], .012, -.125))); else id('bSpice').click(); return S(1); }
+      if (s === 3) { const d = [[1, 0], [-1, 0], [0, -1]][c.fold] ?? [0, 0]; if (c.pull >= 2) return S(1); if (!c.down) { k = 0; g.pointer('down', E.width / 2, E.height / 2); } k += .05; g.pointer('move', E.width / 2 + d[0] * k * u * .27, E.height / 2 + d[1] * k * u * .27); if (k > .8) g.pointer('up', E.width / 2 + d[0] * k * u * .27, E.height / 2 + d[1] * k * u * .27); return S(1); }
+      if (s === 4) { if (c.t > .3 && c.anim < 0) tap(E.width / 2, E.height / 2); return S(1); }
+      if (s === 5) { if (c.item.product.finish === 'choc') { if (!c.down) g.pointer('down', E.width / 2, E.height / 2); if (c.m.finish > .72) g.pointer('up', E.width / 2, E.height / 2); return S(1); } if (c.t % .4 < .03) tap(E.width / 2, E.height / 2); return S(1); } };
+    let gh = 0; window.gath = () => { const c = g.gath, s = c.step; if (c.wait > 0 || s < 0) { if (c.down) g.pointer('up', 0, 0); return S(1); }
+      if (s === 0) { const x = [-.205, 0, .205][c.item.variety], z = x ? -.1 : -.118; if (!c.down) g.pointer('down', ...P(o3(x, .03, z))); else if (c.m.grams >= (window.gramsAt ?? 100)) g.pointer('up', 0, 0); return S(1); }
+      if (s === 1) { if (!c.got[0]) tap(...P(o3(-.215, .03, .085))); else if (!c.got[1]) tap(...P(o3(.215, .03, .085))); return S(3); }
+      if (s === 2) { gh += .3; const q = P(o3(Math.sin(gh) * .07, .03, .055)); if (!c.down) g.pointer('down', ...q); g.pointer('move', ...q); return S(1); } };
+    let sd = 0; window.soda = () => { const c = g.soda, s = c.step, W = E.width / 2, H = E.height / 2; if (c.wait > 0 || s < 0) { if (c.down) g.pointer('up', 0, 0); return S(1); }
+      if (s === 0) { if (!c.down) g.pointer('down', W, H); else if (c.level >= (window.sodaAt ?? .78)) g.pointer('up', W, H); return S(1); }
+      if (s === 1) { tap(W, H); return S(10); }
+      if (s === 2) { sd += .4; const q = P(o3(Math.cos(sd) * .035, .08, .03 + Math.sin(sd) * .035)); if (!c.down) g.pointer('down', ...q); g.pointer('move', ...q); return S(1); } };
+    window.shelf = (wrong) => { const z = g.zoneFor(), sp = g.spotOf(z); if (g.lean) return S(1); if (g.spot !== sp) { const i = g.spots.findIndex(s => s.id === sp); document.querySelectorAll('#pick button')[i].click(); return S(30); } const t = wrong ? g.shop.zones.find(q => g.spotOf(q) === sp && q !== z) : z; if (t) tap(...P(t.at)); S(1); };
+    window.money = () => { for (let n = 0; n < 9 && vis('bBreak'); n++) id('bBreak').click(); const gave = +id('cGave').textContent.replace(/\D+/g, ''); let due = gave - g.cur.o.price; const T = { ...g.till }; for (let n = 0; n < 40 && due > 0; n++) { const d = [500, 200, 100, 50, 20, 10, 5, 2, 1].find(d => d <= due && T[d] > 0); if (!d) { id('bChoc').click(); due -= 5; continue; } [...document.querySelectorAll('#till .mny')].find(b => b.getAttribute('aria-label') === '₹' + d).click(); T[d]--; due -= d; } id('bGive').click(); };
+    window.act = () => { if (vis('cash') && g.exam.on) { const n = x => +id(x).textContent.replace(/\D+/g, ''), T = { 200: 1, 100: 3, 50: 4, 20: 6, 10: 8, 5: 8 }; let due = n('cGave') - n('cPrice') - (window.wrongBy ?? 0); while (due > 0) { const d = [200, 100, 50, 20, 10, 5].find(d => d <= due && T[d] > 0); if (!d) break; [...document.querySelectorAll('#till .mny')].find(b => b.getAttribute('aria-label') === '₹' + d).click(); T[d]--; due -= d; } S(120); id('bGive').click(); return S(4); } if (vis('cash')) { money(); return S(20); } if (g.view === 'home' && vis('pick')) { const l = document.querySelectorAll('#pick button'); l[(window.pickN ?? 0) % l.length].click(); return S(4); } if (g.view === 'pick') return shelf(); if (g.view === 'walk') { const o = g.out; if (o.phase === 'free' && !o.route.length && o.face === null && !o.busy) { if (o.trouble) id('bAct').click(); else document.querySelector('#wGo [data-go=shop]').click(); } return S(6); } if (g.craft.step >= 0) return mava(); if (g.paan.step >= 0) return paan(); if (g.gath.step >= 0) return gath(); if (g.soda.step >= 0) return soda(); return S(4); };
+    window.lvl = n => { g.level = n; g.rebuild(); const s = DX.rules.start(n); for (const k in s) g.stock[k] ??= s[k]; };
+    window.snap = () => { E.resize(); E.render(); };
+    window.send = (who, ids, o = {}) => { const R = DX.rules, c = R.LIST.find(c => c.id === who), items = ids.map(x => { const [a, v, q] = x.split(':'); const it = R.makeItem(R.PRODUCTS.find(p => p.id === a), c); if (v) it.variety = +v; it.qty = +(q ?? 1); return it; }); g.timers = []; g.craft.cancel(); g.paan.cancel(); g.gath.cancel(); g.soda.cancel(); g.out.want = g.out.trouble = false; g.out.day.cow = g.out.day.askDay = g.day; g.out.day.asked = 9; if (g.out.on) { g.out.on = false; g.street.walker = null; g.hud.walk(null); } g.busy = false; g.follow = null; g.lean = null; g.slow = 1; for (const p of g.people.values()) { p.root.visible = false; p.path = []; } for (const x of ['cash', 'market', 'stamp', 'day', 'phone', 'mojp', 'book', 'lvl', 'grand', 'bank', 'share', 'side']) id(x).hidden = true; g.phone.visible = false; g.view = 'home'; for (const x of ['pick', 'craft']) id(x).hidden = true; g.stats.n = o.n ?? 1; g.arrive(c, { items, price: items.reduce((s, i) => s + i.price * i.qty, 0) }, !!o.guide); g.cur.way = o.way ?? 'cash'; };
+  });
+  s.shot = async (n, q) => { await p.evaluate(() => snap()); await p.screenshot({ path: `/tmp/s_${n}.${q ? 'jpg' : 'png'}`, ...(q ? { type: 'jpeg', quality: q } : {}) }); };
+  return s;
+}

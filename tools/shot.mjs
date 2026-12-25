@@ -1,0 +1,3 @@
+import {chromium} from 'playwright-core';
+export async function open(url,{w=1600,h=900,mobile=false,scale=1}={}){const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--no-sandbox','--autoplay-policy=no-user-gesture-required']});
+ const c=await b.newContext({viewport:{width:w,height:h},hasTouch:mobile,isMobile:mobile,deviceScaleFactor:scale});const p=await c.newPage();const errs=[];p.on('console',m=>{if(['error','warning'].includes(m.type())&&!/GPU stall|swiftshader|GL Driver/i.test(m.text()))errs.push(m.type()+': '+m.text())});p.on('pageerror',e=>errs.push('PAGE '+e.message+(e.stack||'').slice(0,400)));await p.goto(url);return{b,p,errs}}

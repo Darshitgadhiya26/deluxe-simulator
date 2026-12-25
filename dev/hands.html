@@ -1,0 +1,8 @@
+<!DOCTYPE html><html><body style="margin:0"><canvas id=c width=1600 height=900></canvas><script type=module>
+import * as THREE from 'three';import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js';import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
+const r=new THREE.WebGLRenderer({canvas:c,antialias:true,preserveDrawingBuffer:true});r.setSize(1600,900,false);r.toneMapping=THREE.ACESFilmicToneMapping;r.autoClear=false;
+const s=new THREE.Scene();s.background=new THREE.Color('#9ab');s.environment=new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment()).texture;const d=new THREE.DirectionalLight('#fff',2);d.position.set(1,4,2);s.add(d);
+const L=await new GLTFLoader().loadAsync('/models/hand_left.glb'),R=await new GLTFLoader().loadAsync('/models/hand_right.glb');s.add(L.scene,R.scene);L.scene.position.x=-.15;R.scene.position.x=.15;for(const g of[L,R])g.scene.add(new THREE.AxesHelper(.05));
+const info=[];R.scene.updateMatrixWorld(true);R.scene.traverse(o=>{const p=new THREE.Vector3(),q=new THREE.Quaternion();o.getWorldPosition(p);o.getWorldQuaternion(q);info.push([o.name,o.type,o.parent?.name,p.toArray().map(v=>+(v-(0)).toFixed(3)),new THREE.Vector3(1,0,0).applyQuaternion(q).toArray().map(v=>+v.toFixed(2)),new THREE.Vector3(0,0,-1).applyQuaternion(q).toArray().map(v=>+v.toFixed(2))])});
+const cam=new THREE.PerspectiveCamera(30,16/9,.01,10);window.shot=(p,a)=>{cam.position.set(...p);cam.lookAt(...a);r.clear();r.render(s,cam)};window.curl=(k)=>{for(const g of[L,R])g.scene.traverse(o=>{if(/(proximal|intermediate|distal)/.test(o.name)&&!/thumb/.test(o.name)){o.rotateX(k)}})};window.info=info;window.ready=1;
+</script></body></html>

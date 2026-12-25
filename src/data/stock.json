@@ -1,0 +1,19 @@
+[
+  {"id": "supari", "name": {"gu": "સોપારી", "en": "Supari", "hi": "सुपारी"}, "editions": ["full", "family"], "pack": 10, "price": 40, "start": 18, "want": 24, "color": "#a8734a"},
+  {"id": "tamaku", "name": {"gu": "માવાની તમાકુ", "en": "Mava tobacco", "hi": "मावे की तंबाकू"}, "editions": ["full"], "pack": 10, "price": 20, "start": 16, "want": 18, "color": "#5a3417"},
+  {"id": "leaf", "name": {"gu": "નાગરવેલનાં પાન", "en": "Betel leaves", "hi": "नागरवेल के पान"}, "editions": ["full", "family"], "pack": 10, "price": 20, "start": 16, "want": 20, "dries": true, "color": "#2f7a2b"},
+  {"id": "masalo", "name": {"gu": "ગુલકંદ અને મસાલો", "en": "Gulkand and masala", "hi": "गुलकंद और मसाला"}, "editions": ["full", "family"], "pack": 10, "price": 50, "start": 14, "want": 18, "color": "#8d1d2f"},
+  {"id": "special", "name": {"gu": "ચોકલેટ, બરફ, લાઇટર", "en": "Chocolate, ice, lighter", "hi": "चॉकलेट, बर्फ़, लाइटर"}, "editions": ["full", "family"], "pack": 5, "price": 50, "start": 8, "want": 10, "color": "#4a2413"},
+  {"id": "cold", "name": {"gu": "ઠંડાની પેટી", "en": "Crate of cold drinks", "hi": "ठंडे की पेटी"}, "editions": ["full", "family"], "pack": 6, "price": 72, "start": 12, "want": 18, "color": "#e2561c"},
+  {"id": "limbu", "name": {"gu": "લીંબુ", "en": "Lemons", "hi": "नींबू"}, "editions": ["full", "family"], "pack": 10, "price": 20, "start": 10, "want": 14, "color": "#c6d53a"},
+  {"id": "wafer", "name": {"gu": "વેફર અને સીંગ", "en": "Wafers and peanuts", "hi": "वेफ़र और सींग"}, "editions": ["full", "family"], "pack": 10, "price": 60, "start": 14, "want": 20, "color": "#e7272d"},
+  {"id": "chocolate", "name": {"gu": "ચોકલેટ", "en": "Chocolates", "hi": "चॉकलेट"}, "editions": ["full", "family"], "pack": 20, "price": 60, "start": 30, "want": 30, "color": "#6a2aa0"},
+  {"id": "gathiya", "name": {"gu": "ગાંઠિયાનો લોટ (ચણા)", "en": "Gram flour for gathiya", "hi": "गाठिया का बेसन"}, "editions": ["full", "family"], "pack": 5, "price": 55, "start": 9, "want": 11, "color": "#e3a71c"},
+  {"id": "icepop", "name": {"gu": "બરફની પેપ્સી", "en": "Ice pops", "hi": "बर्फ़ वाली पेप्सी"}, "editions": ["full", "family"], "pack": 20, "price": 40, "start": 18, "want": 18, "color": "#f07a1a"},
+  {"id": "kulfi", "name": {"gu": "કુલ્ફી", "en": "Kulfi", "hi": "कुल्फ़ी"}, "editions": ["full", "family"], "pack": 5, "price": 60, "start": 8, "want": 9, "color": "#e8d3a2"},
+  {"id": "icecream", "name": {"gu": "આઈસ્ક્રીમ કપ", "en": "Ice cream cups", "hi": "आइसक्रीम कप"}, "editions": ["full", "family"], "pack": 5, "price": 95, "start": 8, "want": 9, "color": "#e27aa8"},
+  {"id": "shrikhand", "name": {"gu": "શ્રીખંડ", "en": "Shrikhand", "hi": "श्रीखंड"}, "editions": ["full", "family"], "pack": 4, "price": 108, "start": 6, "want": 7, "color": "#f2b632"},
+  {"id": "cigarette", "name": {"gu": "સિગારેટ", "en": "Cigarettes", "hi": "सिगरेट"}, "editions": ["full"], "pack": 10, "price": 150, "start": 12, "want": 12, "color": "#122a56"},
+  {"id": "bidi", "name": {"gu": "બીડી", "en": "Bidis", "hi": "बीड़ी"}, "editions": ["full"], "pack": 10, "price": 60, "start": 9, "want": 9, "color": "#8a5a30"},
+  {"id": "padiki", "name": {"gu": "તમાકુની પડીકી", "en": "Tobacco pouches", "hi": "तंबाकू की पुड़िया"}, "editions": ["full"], "pack": 10, "price": 60, "start": 9, "want": 9, "color": "#d49a1f"}
+]
